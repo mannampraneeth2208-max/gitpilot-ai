@@ -113,7 +113,7 @@
         },
         "sendBody": true,
         "contentType": "json",
-        "jsonBody": "={{ JSON.stringify({task: $json, systemPrompt: $env.GITPILOT_SYSTEM_PROMPT || \"Return strict JSON with evidence and confidence.\", model: $env.GITPILOT_MODEL || \"configurable\"}) }}",
+        "jsonBody": "={{ JSON.stringify({task: $json, objective: 'reputation_or_reward', technologyScope: 'any', ranking: ['expected reputation or reward relative to effort','maintainer activity and acceptance likelihood','clear scope and testability','freshness and competition'], execution: {maxConcurrentContributions: 1, requireTestsBeforePr: true, openPullRequests: true, mergePullRequests: false, claimBounties: false, sendExternalEmail: false, draftMaintainerEmail: true, stopOnAmbiguousScope: true}, budget: {stopWhenAvailableCreditsAreExhausted: true, maxExternalCandidatesPerRun: 10}, systemPrompt: $env.GITPILOT_SYSTEM_PROMPT || \"Return strict JSON with evidence and confidence.\", model: $env.GITPILOT_MODEL || \"configurable\"}) }}",
         "options": {
           "timeout": 120000,
           "response": {

@@ -20,7 +20,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const body = $json.body ?? $json;\nconst requestId = body.requestId || `req_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;\nif (!body.userId && !body.system) throw new Error('userId is required');\nreturn [{json:{...body, requestId, receivedAt:new Date().toISOString(), workflow:'16_NOTIFICATION_AND_REPORTING'}}];",
+        "jsCode": "const body = $json.body ?? $json;\nconst requestId = body.requestId || `req_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;\nif (!body.userId && !body.system) throw new Error('userId is required');\nconst text = JSON.stringify(body).toLowerCase();\nconst isOpportunityReply = /(bounty|reward|pay you|paid work|payment|sponsor|contribution)/.test(text);\nreturn [{json:{...body, requestId, receivedAt:new Date().toISOString(), workflow:'16_NOTIFICATION_AND_REPORTING', deliveryPolicy:isOpportunityReply?'notify_and_draft':'notify_only', externalSend:false}}];",
         "mode": "runOnceForAllItems"
       },
       "id": "fd6affc2-25f2-5170-b08e-2ab4d6018c37",

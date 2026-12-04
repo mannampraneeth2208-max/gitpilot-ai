@@ -1,6 +1,7 @@
 const http = require('node:http');
 const crypto = require('node:crypto');
 const { URL } = require('node:url');
+const contributionPolicy = require('../config/contribution-policy.json');
 
 const PORT = Number(process.env.PORT || 8080);
 const SECRET = process.env.GITPILOT_WEBHOOK_SECRET || '';
@@ -44,7 +45,7 @@ async function gmailNotify(subject, text) {
 }
 async function handler(req,res) {
   const url=new URL(req.url,`http://${req.headers.host}`);
-  if (req.method==='GET' && url.pathname==='/healthz') return json(res,200,{ok:true,service:'gitpilot-api'});
+  if (req.method==='GET' && url.pathname==='/healthz') return json(res,200,{ok:true,service:'gitpilot-api',approvalPolicy:contributionPolicy.mode,supportedCapabilities:['analyze','discover','plan','execute','approve','review'],automation:{technologyScope:contributionPolicy.technologyScope,maxConcurrentContributions:contributionPolicy.execution.maxConcurrentContributions,externalEmail:contributionPolicy.execution.sendExternalEmail},timestamp:new Date().toISOString()});
   let raw=''; try { raw=await readBody(req); } catch(e) { return json(res,413,{error:e.message}); }
   if (!auth(req,raw)) return json(res,401,{error:'invalid signature'});
   let body={}; try { body=raw?JSON.parse(raw):{}; } catch { return json(res,400,{error:'invalid JSON'}); }
