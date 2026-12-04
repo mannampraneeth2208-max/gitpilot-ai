@@ -7,6 +7,7 @@ const PORT = Number(process.env.PORT || 3000);
 const ROOT = path.join(__dirname, 'public');
 const GATEWAY = process.env.GITPILOT_API_BASE || '';
 const WEBHOOK_SECRET = process.env.GITPILOT_WEBHOOK_SECRET || '';
+const automationPolicy = require('./runtime/config/contribution-policy.json');
 const providerStore = new Map([
   ['openrouter', { id:'openrouter', name:'OpenRouter', kind:'model', status:'configured', model:'select a verified model', fingerprint:'••••••••', rotatedAt:'2026-11-07T14:55:00Z', notes:'Write-only secret; model name is editable.' }],
   ['github', { id:'github', name:'GitHub App', kind:'github', status:'action required', model:'installation token', fingerprint:'not configured', rotatedAt:null, notes:'Use a GitHub App or fine-grained token.' }],
@@ -44,7 +45,8 @@ async function gateway(pathname, payload) {
 }
 async function api(req,res,url) {
   if(req.method==='GET' && url.pathname==='/api/health') return send(res,200,{ok:true,mode:GATEWAY?'live-gateway':'demo-adapter',time:new Date().toISOString()});
-  if(req.method==='GET' && url.pathname==='/api/overview') return send(res,200,{active:3,completed:18,approval:1,verifiedRate:92,worker:'healthy',model:'configured',github:'action required',gmail:'optional'});
+  if(req.method==='GET' && url.pathname==='/api/overview') return send(res,200,{active:3,completed:18,approval:1,verifiedRate:92,worker:'healthy',model:'configured',github:'action required',gmail:'optional',automation:automationPolicy.mode});
+  if(req.method==='GET' && url.pathname==='/api/automation') return send(res,200,{policy:automationPolicy,updatedAt:new Date().toISOString()});
   if(req.method==='GET' && url.pathname==='/api/tasks') return send(res,200,{tasks,updatedAt:new Date().toISOString()});
   if(req.method==='GET' && url.pathname==='/api/completed') return send(res,200,{items:completed});
   if(req.method==='GET' && url.pathname==='/api/events') return send(res,200,{events});

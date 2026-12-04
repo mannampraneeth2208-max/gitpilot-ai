@@ -1,0 +1,50 @@
+{
+  "mode": "policy_a",
+  "objective": "Find high-impact open-source repositories where useful contributions can earn reputation, maintainer recognition, rewards, or paid opportunities.",
+  "technologyScope": "any",
+  "discovery": {
+    "include": [
+      "famous or high-impact active repositories",
+      "repositories with explicit bounty, reward, sponsor, or contributor-recognition programs",
+      "maintainer-requested bugs, documentation fixes, tests, accessibility improvements, and small upgrades"
+    ],
+    "exclude": [
+      "stale or archived repositories",
+      "security-sensitive work without an explicitly authorized program",
+      "issues with unclear acceptance criteria",
+      "large rewrites or unbounded cleanup",
+      "work that requires accepting contracts, payment terms, or licenses on the user's behalf"
+    ],
+    "ranking": [
+      "expected reputation or reward relative to effort",
+      "maintainer activity and acceptance likelihood",
+      "clear scope and testability",
+      "freshness and competition",
+      "repository impact and contributor visibility"
+    ]
+  },
+  "execution": {
+    "maxConcurrentContributions": 1,
+    "openPullRequests": true,
+    "mergePullRequests": false,
+    "claimBounties": false,
+    "acceptPaymentTerms": false,
+    "sendExternalEmail": false,
+    "draftMaintainerEmail": true,
+    "requireTestsBeforePr": true,
+    "stopOnAmbiguousScope": true
+  },
+  "notifications": {
+    "notifyOnPullRequestComment": true,
+    "notifyOnMaintainerReply": true,
+    "notifyOnBountyOffer": true,
+    "notifyOnPaymentRequest": true,
+    "gmailAction": "draft_or_notify_only"
+  },
+  "budget": {
+    "stopWhenAvailableCreditsAreExhausted": true,
+    "avoidPaidPlanEscalation": true,
+    "oneDiscoveryRunPerDay": true,
+    "maxExternalCandidatesPerRun": 10
+  }
+}
